@@ -155,7 +155,7 @@ export default function StaffRentalsPage() {
                   <th className="px-5 py-3">Booking</th>
                   <th className="px-5 py-3">Customer</th>
                   <th className="px-5 py-3">Vehicle</th>
-                  <th className="px-5 py-3">Schedule &amp; Hub</th>
+                  <th className="px-5 py-3">Schedule &amp; Route</th>
                   <th className="px-5 py-3 text-right">Action</th>
                 </tr>
               </thead>
@@ -173,7 +173,8 @@ export default function StaffRentalsPage() {
                         {formatDate(r.pickupDate)} → {formatDate(r.returnDate)}
                       </p>
                       <p className="text-zinc-500">
-                        {r.pickupLocation || 'Terminal'} ({r.pickupTime || '10:00'})
+                        {r.pickupLocation || 'Terminal'} →{' '}
+                        {r.dropOffLocation || r.pickupLocation || 'Terminal'} ({r.pickupTime || '10:00'})
                       </p>
                     </td>
                     <td className="px-5 py-3.5 text-right">

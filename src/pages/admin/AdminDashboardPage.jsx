@@ -422,7 +422,13 @@ export default function AdminDashboardPage() {
                       <p className="text-xs text-[#A6A6A6]">{r.customerEmail}</p>
                     </td>
                     <td className="px-5 py-3.5 text-zinc-200">{r.vehicleName}</td>
-                    <td className="px-5 py-3.5 text-xs text-[#A6A6A6]">{formatDate(r.pickupDate)} → {formatDate(r.returnDate)}</td>
+                    <td className="px-5 py-3.5 text-xs text-[#A6A6A6]">
+                      {formatDate(r.pickupDate)} → {formatDate(r.returnDate)}
+                      <p className="mt-1 text-[11px] text-zinc-500">
+                        {r.pickupLocation || 'Main Terminal'} →{' '}
+                        {r.dropOffLocation || r.pickupLocation || 'Main Terminal'}
+                      </p>
+                    </td>
                     <td className="px-5 py-3.5 font-bold text-[#00C853]">{formatCurrency(r.totalEstimatedCost)}</td>
                     <td className="px-5 py-3.5"><StatusBadge status={r.status} /></td>
                   </tr>

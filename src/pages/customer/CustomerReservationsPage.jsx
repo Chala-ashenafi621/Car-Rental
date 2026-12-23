@@ -11,6 +11,7 @@ import StatusBadge from '../../components/StatusBadge';
 import AlertBanner from '../../components/AlertBanner';
 import Modal from '../../components/Modal';
 import { inputClass } from '../../components/FormField';
+import { ETHIOPIAN_LOCATIONS } from '../../utils/formatters';
 
 export default function CustomerReservationsPage() {
   const [reservations, setReservations] = useState([]);
@@ -19,6 +20,7 @@ export default function CustomerReservationsPage() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [cancellingId, setCancellingId] = useState(null);
+  const [destinationFilter, setDestinationFilter] = useState('');
 
   const [payModal, setPayModal] = useState(null);
   const [paymentMethod, setPaymentMethod] = useState('CARD');
@@ -94,6 +96,11 @@ export default function CustomerReservationsPage() {
       paymentByResId.set(p.reservationId, p);
     }
   });
+  const filteredReservations = reservations.filter((reservation) =>
+    !destinationFilter ||
+    reservation.pickupLocation === destinationFilter ||
+    reservation.dropOffLocation === destinationFilter
+  );
 
   return (
     <div className="space-y-5">
@@ -104,12 +111,25 @@ export default function CustomerReservationsPage() {
             Track confirmation status, submit payments, or cancel eligible bookings
           </p>
         </div>
-        <Link
-          to="/vehicles"
-          className="rounded-xl bg-[#00C853] px-4 py-2 text-sm font-bold text-[#101114] hover:bg-[#00E676] transition"
-        >
-          + New Booking
-        </Link>
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+          <select
+            aria-label="Filter my reservations by destination"
+            value={destinationFilter}
+            onChange={(e) => setDestinationFilter(e.target.value)}
+            className={`${inputClass(false)} sm:w-56`}
+          >
+            <option value="">All destinations</option>
+            {ETHIOPIAN_LOCATIONS.map((location) => (
+              <option key={location} value={location}>{location}</option>
+            ))}
+          </select>
+          <Link
+            to="/vehicles"
+            className="rounded-xl bg-[#00C853] px-4 py-2 text-sm font-bold text-[#101114] hover:bg-[#00E676] transition"
+          >
+            + New Booking
+          </Link>
+        </div>
       </div>
 
       <AlertBanner variant="error" message={error} onDismiss={() => setError('')} />
@@ -128,6 +148,11 @@ export default function CustomerReservationsPage() {
             </Link>
           }
         />
+      ) : filteredReservations.length === 0 ? (
+        <EmptyState
+          title="No reservations for this destination"
+          description="Choose another destination to see your bookings."
+        />
       ) : (
         <div className="rounded-2xl bg-[#1D2025] border border-white/10 overflow-x-auto">
           <table className="w-full text-sm text-left">
@@ -143,7 +168,7 @@ export default function CustomerReservationsPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-white/10">
-              {reservations.map((r) => {
+              {filteredReservations.map((r) => {
                 const canCancel = r.status === 'PENDING' || r.status === 'APPROVED';
                 const linkedPay = paymentByResId.get(r.id);
                 const canPay =

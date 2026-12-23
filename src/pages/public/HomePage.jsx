@@ -61,6 +61,7 @@ const DESTINATIONS = [
     subtitle: 'Bole, Kazanchis & Old Airport',
     drive: 'Central Hub · 0 km',
     ideal: 'Sedans & Economy Cars',
+    bookingLocation: 'Bole International Airport',
     accent: 'from-[#00C853]/25 via-[#1D2025] to-[#101114]',
     path: 'M0,110 L40,95 L70,100 L110,60 L150,82 L190,48 L230,75 L270,58 L320,90 L360,78 L400,110 L400,140 L0,140 Z',
   },
@@ -69,6 +70,7 @@ const DESTINATIONS = [
     subtitle: 'Crater Lakes & Weekend Resorts',
     drive: '45 min from Addis · 47 km',
     ideal: 'SUVs & Crossovers',
+    bookingLocation: 'Bishoftu Resort Hub',
     accent: 'from-emerald-500/20 via-[#1D2025] to-[#101114]',
     path: 'M0,105 Q60,85 120,102 T240,96 T360,104 L400,100 L400,140 L0,140 Z',
   },
@@ -77,14 +79,25 @@ const DESTINATIONS = [
     subtitle: 'Lakefront Promenade & Rift Valley',
     drive: '4 hrs South · 275 km',
     ideal: 'Land Cruisers & SUVs',
+    bookingLocation: 'Hawassa Lake Branch',
     accent: 'from-teal-500/20 via-[#1D2025] to-[#101114]',
     path: 'M0,98 Q80,68 160,95 T320,88 L400,98 L400,140 L0,140 Z',
+  },
+  {
+    name: 'Shashemene',
+    subtitle: 'Rift Valley town in southern Ethiopia',
+    drive: 'Southern Ethiopia',
+    ideal: 'Economy Cars & SUVs',
+    bookingLocation: 'Shashemene',
+    image: '/images/destinations/shashemene-main-road.jpg',
+    accent: 'from-[#00C853]/20 via-[#161E1A] to-[#101114]',
   },
   {
     name: 'Bahir Dar',
     subtitle: 'Lake Tana & Blue Nile Falls',
     drive: 'Regional Escape · 4x4 Route',
     ideal: 'Land Cruiser & Patrol',
+    bookingLocation: 'Bahir Dar Branch',
     accent: 'from-[#00C853]/20 via-[#161E1A] to-[#101114]',
     path: 'M0,90 L60,72 L120,86 L180,55 L250,76 L310,62 L400,88 L400,140 L0,140 Z',
   },
@@ -662,18 +675,34 @@ export default function HomePage() {
           {DESTINATIONS.map((dest) => (
             <Link
               key={dest.name}
-              to={`/vehicles?pickupLocation=${encodeURIComponent(ETHIOPIAN_LOCATIONS[0])}`}
+              to={`/vehicles?pickupLocation=${encodeURIComponent(dest.bookingLocation)}`}
               className={`group relative rounded-2xl border border-white/10 bg-gradient-to-br ${dest.accent} p-5 overflow-hidden hover:border-[#00C853]/50 transition flex flex-col justify-between min-h-[210px]`}
             >
-              <svg
-                viewBox="0 0 400 140"
-                preserveAspectRatio="none"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full opacity-35 group-hover:opacity-55 transition"
-                aria-hidden="true"
-              >
-                <path d={dest.path} fill="#00C853" fillOpacity="0.22" />
-                <path d={dest.path} fill="none" stroke="#00C853" strokeWidth="1.5" />
-              </svg>
+              {dest.image ? (
+                <>
+                  <img
+                    src={dest.image}
+                    alt={`${dest.name}, Ethiopia`}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-br from-black/75 via-black/45 to-black/70"
+                  />
+                </>
+              ) : (
+                <svg
+                  viewBox="0 0 400 140"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full opacity-35 group-hover:opacity-55 transition"
+                  aria-hidden="true"
+                >
+                  <path d={dest.path} fill="#00C853" fillOpacity="0.22" />
+                  <path d={dest.path} fill="none" stroke="#00C853" strokeWidth="1.5" />
+                </svg>
+              )}
               <div className="relative z-10">
                 <span className="inline-block rounded-full bg-[#101114]/75 border border-white/10 px-2.5 py-0.5 text-[10px] font-semibold text-[#00E676]">
                   {dest.drive}

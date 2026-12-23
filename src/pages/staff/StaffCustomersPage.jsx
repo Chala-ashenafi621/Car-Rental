@@ -3,6 +3,7 @@ import { Search } from 'lucide-react';
 import { reservationService } from '../../services/reservationService';
 import { rentalService } from '../../services/rentalService';
 import { paymentService } from '../../services/paymentService';
+import { staffService } from '../../services/staffService';
 import { extractErrorMessage } from '../../services/api';
 import { formatCurrency, formatDate } from '../../utils/formatters';
 import LoadingSpinner from '../../components/LoadingSpinner';
@@ -20,9 +21,19 @@ export default function StaffCustomersPage() {
       reservationService.listAllReservations(),
       rentalService.listAllRentals(),
       paymentService.listAllPayments().catch(() => []),
+      staffService.listCustomers(),
     ])
-      .then(([res, rnt, pay]) => {
-        const map = new Map();
+      .then(([res, rnt, pay, profiles]) => {
+        const map = new Map(profiles.map((profile) => [
+          profile.customerId,
+          {
+            ...profile,
+            bookingsCount: 0,
+            activeRentals: 0,
+            totalPaid: 0,
+            lastPickup: null,
+          },
+        ]));
         const ensure = (id, name, email) => {
           if (!map.has(id)) {
             map.set(id, {
@@ -35,7 +46,10 @@ export default function StaffCustomersPage() {
               lastPickup: null,
             });
           }
-          return map.get(id);
+          const entry = map.get(id);
+          if (name) entry.fullName = name;
+          if (email) entry.email = email;
+          return entry;
         };
 
         res.forEach((r) => {
@@ -67,7 +81,11 @@ export default function StaffCustomersPage() {
   const filtered = customers.filter((c) => {
     if (!query.trim()) return true;
     const q = query.trim().toLowerCase();
-    return c.fullName.toLowerCase().includes(q) || c.email.toLowerCase().includes(q);
+    return (
+      c.fullName.toLowerCase().includes(q) ||
+      c.email.toLowerCase().includes(q) ||
+      c.driverLicenseNumber?.toLowerCase().includes(q)
+    );
   });
 
   return (
@@ -105,6 +123,7 @@ export default function StaffCustomersPage() {
             <thead className="bg-[#101114] text-[11px] font-bold uppercase tracking-wider text-zinc-400 border-b border-white/10">
               <tr>
                 <th className="px-5 py-3.5">Customer</th>
+                <th className="px-5 py-3.5">Driving Licence</th>
                 <th className="px-5 py-3.5">Reservations</th>
                 <th className="px-5 py-3.5">Active Rentals</th>
                 <th className="px-5 py-3.5">Latest Pickup</th>
@@ -117,6 +136,12 @@ export default function StaffCustomersPage() {
                   <td className="px-5 py-3.5">
                     <p className="font-semibold text-white">{c.fullName}</p>
                     <p className="text-xs text-zinc-400">{c.email}</p>
+                  </td>
+                  <td className="px-5 py-3.5 text-xs">
+                    <p className="font-mono text-white">{c.driverLicenseNumber}</p>
+                    <p className={c.licenseExpired ? 'text-rose-300 font-semibold' : 'text-zinc-500'}>
+                      Exp: {formatDate(c.licenseExpiryDate)} {c.licenseExpired ? '(EXPIRED)' : ''}
+                    </p>
                   </td>
                   <td className="px-5 py-3.5 font-semibold text-white">{c.bookingsCount}</td>
                   <td className="px-5 py-3.5 text-zinc-300">{c.activeRentals}</td>

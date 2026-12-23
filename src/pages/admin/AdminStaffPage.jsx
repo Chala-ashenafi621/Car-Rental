@@ -6,7 +6,7 @@ import { Plus } from 'lucide-react';
 import { EMAIL_REGEX } from '../../forms/authSchemas';
 import { adminService } from '../../services/adminService';
 import { extractErrorMessage } from '../../services/api';
-import { formatDate, todayIso } from '../../utils/formatters';
+import { formatDate } from '../../utils/formatters';
 import LoadingSpinner from '../../components/LoadingSpinner';
 import AlertBanner from '../../components/AlertBanner';
 import StatusBadge from '../../components/StatusBadge';
@@ -61,7 +61,7 @@ export default function AdminStaffPage() {
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(staffSchema),
-    defaultValues: { hireDate: todayIso() },
+    defaultValues: { hireDate: '' },
   });
 
   const load = async () => {
@@ -86,7 +86,7 @@ export default function AdminStaffPage() {
       await adminService.createStaff(values);
       setSuccess(`Staff account created for ${values.fullName}.`);
       setModalOpen(false);
-      reset({ hireDate: todayIso() });
+      reset({ hireDate: '' });
       await load();
     } catch (err) {
       setError(extractErrorMessage(err, 'Failed to create staff account'));
@@ -180,26 +180,26 @@ export default function AdminStaffPage() {
         <form onSubmit={handleSubmit(onCreate)} className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <FormField label="Full Name" required error={errors.fullName?.message}>
-              <input type="text" placeholder="Enter the full name" className={inputClass(Boolean(errors.fullName))} {...register('fullName')} />
+              <input type="text" placeholder="e.g. Firstname Fathername" className={inputClass(Boolean(errors.fullName))} {...register('fullName')} />
             </FormField>
             <FormField label="Email" required error={errors.email?.message}>
-              <input type="email" placeholder="Enter the email address" className={inputClass(Boolean(errors.email))} {...register('email')} />
+              <input type="email" placeholder="e.g. namefathername@meladrive.et" className={inputClass(Boolean(errors.email))} {...register('email')} />
             </FormField>
             <FormField label="Password" required error={errors.password?.message}>
               <input type="password" placeholder="Create a password" className={inputClass(Boolean(errors.password))} {...register('password')} />
             </FormField>
             <FormField label="Phone" required error={errors.phone?.message}>
-              <input type="tel" placeholder="Enter the phone number" className={inputClass(Boolean(errors.phone))} {...register('phone')} />
+              <input type="tel" placeholder="e.g. +2519XXXXXXXX" className={inputClass(Boolean(errors.phone))} {...register('phone')} />
             </FormField>
             <FormField label="Employee Code" required error={errors.employeeCode?.message}>
-              <input type="text" placeholder="Enter the employee code" className={inputClass(Boolean(errors.employeeCode))} {...register('employeeCode')} />
+              <input type="text" placeholder="e.g. EMP-XXXX" className={inputClass(Boolean(errors.employeeCode))} {...register('employeeCode')} />
             </FormField>
             <FormField label="Branch Location" required error={errors.branchLocation?.message}>
-              <input type="text" placeholder="Enter the branch location" className={inputClass(Boolean(errors.branchLocation))} {...register('branchLocation')} />
+              <input type="text" placeholder="e.g. Addis Ababa" className={inputClass(Boolean(errors.branchLocation))} {...register('branchLocation')} />
             </FormField>
           </div>
           <FormField label="Hire Date" required error={errors.hireDate?.message}>
-            <input type="date" className={inputClass(Boolean(errors.hireDate))} {...register('hireDate')} />
+            <input type="date" placeholder="Select hire date" className={inputClass(Boolean(errors.hireDate))} {...register('hireDate')} />
           </FormField>
           <div className="flex justify-end gap-2 pt-2">
             <button

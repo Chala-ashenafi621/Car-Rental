@@ -122,7 +122,7 @@ export default function LoginPage() {
               <input
                 type="email"
                 autoComplete="email"
-                placeholder="Enter your email address"
+                placeholder="e.g. namefathername@meladrive.et"
                 className={inputClass(Boolean(errors.email))}
                 {...register('email')}
               />

@@ -83,5 +83,6 @@ export const ETHIOPIAN_LOCATIONS = [
   'Piassa Heritage Hub',
   'Bishoftu Resort Hub',
   'Hawassa Lake Branch',
+  'Shashemene',
   'Bahir Dar Branch',
 ];

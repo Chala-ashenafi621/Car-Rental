@@ -161,10 +161,11 @@ export default function CustomerOverviewPage() {
                     <p className="text-xs text-[#A6A6A6]">
                       {formatDate(r.pickupDate)} → {formatDate(r.returnDate)} ({r.rentalDays} days)
                     </p>
-                    {r.pickupLocation && (
+                    {(r.pickupLocation || r.dropOffLocation) && (
                       <p className="mt-0.5 text-[11px] text-[#A6A6A6] flex items-center gap-1">
                         <MapPin className="w-3 h-3 text-[#00C853]" />
-                        {r.pickupLocation}
+                        {r.pickupLocation || 'Main Terminal'} →{' '}
+                        {r.dropOffLocation || r.pickupLocation || 'Main Terminal'}
                       </p>
                     )}
                   </div>

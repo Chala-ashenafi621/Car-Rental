@@ -16,16 +16,11 @@ export const loginSchema = z.object({
 
 export const registerSchema = z
   .object({
-    firstName: z
+    fullName: z
       .string()
       .trim()
-      .min(1, 'First name is required')
-      .max(60, 'Must not exceed 60 characters'),
-    fatherName: z
-      .string()
-      .trim()
-      .min(1, "Father's name is required")
-      .max(60, 'Must not exceed 60 characters'),
+      .min(1, 'Full name is required')
+      .max(120, 'Must not exceed 120 characters'),
     email: z
       .string()
       .trim()
@@ -64,4 +59,14 @@ export const registerSchema = z
   .refine((data) => data.password === data.confirmPassword, {
     path: ['confirmPassword'],
     message: 'Passwords do not match',
-  });
+  })
+  .refine(
+    (data) => {
+      const [firstName = '', fatherName = ''] = data.fullName.split(/\s+/);
+      return firstName.length <= 60 && fatherName.length <= 60;
+    },
+    {
+      path: ['fullName'],
+      message: 'Name parts must not exceed 60 characters',
+    }
+  );

@@ -23,8 +23,7 @@ export default function RegisterPage() {
   } = useForm({
     resolver: zodResolver(registerSchema),
     defaultValues: {
-      firstName: '',
-      fatherName: '',
+      fullName: '',
       email: '',
       password: '',
       confirmPassword: '',
@@ -45,7 +44,6 @@ export default function RegisterPage() {
       const { confirmPassword: _ignored, ...rest } = values;
       const payload = {
         ...rest,
-        fullName: `${rest.firstName.trim()} ${rest.fatherName.trim()}`.trim(),
         email: rest.email.trim().toLowerCase(),
       };
       await registerAccount(payload);
@@ -83,18 +81,17 @@ export default function RegisterPage() {
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <FormField label="First Name" required error={errors.firstName?.message}>
-              <input type="text" placeholder="Enter your first name" className={inputClass(Boolean(errors.firstName))} {...register('firstName')} />
-            </FormField>
-            <FormField label="Father's Name" required error={errors.fatherName?.message}>
-              <input type="text" placeholder="Enter your father's name" className={inputClass(Boolean(errors.fatherName))} {...register('fatherName')} />
-            </FormField>
+            <div className="sm:col-span-2">
+              <FormField label="Full Name" required error={errors.fullName?.message}>
+                <input type="text" placeholder="e.g. Firstname Fathername" className={inputClass(Boolean(errors.fullName))} {...register('fullName')} />
+              </FormField>
+            </div>
 
             <div className="sm:col-span-2">
               <FormField label="Email Address" required error={errors.email?.message}>
                 <input
                   type="email"
-                  placeholder="Enter your email address"
+                  placeholder="e.g. namefathername@meladrive.et"
                   className={inputClass(Boolean(errors.email))}
                   {...register('email')}
                 />
@@ -108,16 +105,16 @@ export default function RegisterPage() {
               <input type="password" placeholder="Confirm your password" className={inputClass(Boolean(errors.confirmPassword))} {...register('confirmPassword')} />
             </FormField>
             <FormField label="Phone Number" required error={errors.phone?.message}>
-              <input type="tel" placeholder="Enter your phone number" className={inputClass(Boolean(errors.phone))} {...register('phone')} />
+              <input type="tel" placeholder="e.g. +2519XXXXXXXX" className={inputClass(Boolean(errors.phone))} {...register('phone')} />
             </FormField>
             <FormField label="Driving Licence Number" required error={errors.driverLicenseNumber?.message}>
-              <input type="text" placeholder="Enter your driving licence number" className={inputClass(Boolean(errors.driverLicenseNumber))} {...register('driverLicenseNumber')} />
+              <input type="text" placeholder="e.g. ETH-XXXXXX" className={inputClass(Boolean(errors.driverLicenseNumber))} {...register('driverLicenseNumber')} />
             </FormField>
-            <FormField label="Licence Expiration Date" required error={errors.licenseExpiryDate?.message}>
-              <input type="date" min={todayIso()} className={inputClass(Boolean(errors.licenseExpiryDate))} {...register('licenseExpiryDate')} />
+            <FormField label="Licence Expiry Date" required error={errors.licenseExpiryDate?.message}>
+              <input type="date" min={todayIso()} placeholder="Select expiry date" className={inputClass(Boolean(errors.licenseExpiryDate))} {...register('licenseExpiryDate')} />
             </FormField>
             <FormField label="Address" required error={errors.address?.message}>
-              <input type="text" placeholder="Enter your address" className={inputClass(Boolean(errors.address))} {...register('address')} />
+              <input type="text" placeholder="e.g. City, Subcity, Woreda" className={inputClass(Boolean(errors.address))} {...register('address')} />
             </FormField>
           </div>
 

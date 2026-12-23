@@ -307,31 +307,31 @@ export default function AdminCustomersPage() {
             <form onSubmit={handleSaveEdit} className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
                 <label className="text-zinc-400 block mb-1">First Name</label>
-                <input required maxLength={60} placeholder="Enter the first name" value={editForm.firstName} onChange={(e) => setEditForm({ ...editForm, firstName: e.target.value })} className={inputClass(false)} />
+                <input required maxLength={60} placeholder="e.g. Firstname" value={editForm.firstName} onChange={(e) => setEditForm({ ...editForm, firstName: e.target.value })} className={inputClass(false)} />
               </div>
               <div>
                 <label className="text-zinc-400 block mb-1">Father's Name</label>
-                <input required maxLength={60} placeholder="Enter the father's name" value={editForm.fatherName} onChange={(e) => setEditForm({ ...editForm, fatherName: e.target.value })} className={inputClass(false)} />
+                <input required maxLength={60} placeholder="e.g. Fathername" value={editForm.fatherName} onChange={(e) => setEditForm({ ...editForm, fatherName: e.target.value })} className={inputClass(false)} />
               </div>
               <div className="sm:col-span-2">
                 <label className="text-zinc-400 block mb-1">Email</label>
-                <input type="email" required maxLength={150} placeholder="Enter the email address" value={editForm.email} onChange={(e) => setEditForm({ ...editForm, email: e.target.value })} className={inputClass(false)} />
+                <input type="email" required maxLength={150} placeholder="e.g. namefathername@meladrive.et" value={editForm.email} onChange={(e) => setEditForm({ ...editForm, email: e.target.value })} className={inputClass(false)} />
               </div>
               <div>
                 <label className="text-zinc-400 block mb-1">Phone</label>
-                <input required maxLength={25} placeholder="Enter the phone number" value={editForm.phone} onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })} className={inputClass(false)} />
+                <input required maxLength={25} placeholder="e.g. +2519XXXXXXXX" value={editForm.phone} onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })} className={inputClass(false)} />
               </div>
               <div>
                 <label className="text-zinc-400 block mb-1">Licence Number</label>
-                <input required maxLength={50} placeholder="Enter the driving licence number" value={editForm.driverLicenseNumber} onChange={(e) => setEditForm({ ...editForm, driverLicenseNumber: e.target.value })} className={inputClass(false)} />
+                <input required maxLength={50} placeholder="e.g. ETH-XXXXXX" value={editForm.driverLicenseNumber} onChange={(e) => setEditForm({ ...editForm, driverLicenseNumber: e.target.value })} className={inputClass(false)} />
               </div>
               <div>
                 <label className="text-zinc-400 block mb-1">Licence Expiry</label>
-                <input type="date" required value={editForm.licenseExpiryDate} onChange={(e) => setEditForm({ ...editForm, licenseExpiryDate: e.target.value })} className={inputClass(false)} />
+                <input type="date" required placeholder="Select expiry date" value={editForm.licenseExpiryDate} onChange={(e) => setEditForm({ ...editForm, licenseExpiryDate: e.target.value })} className={inputClass(false)} />
               </div>
               <div>
                 <label className="text-zinc-400 block mb-1">Address</label>
-                <input required maxLength={255} placeholder="Enter the address" value={editForm.address} onChange={(e) => setEditForm({ ...editForm, address: e.target.value })} className={inputClass(false)} />
+                <input required maxLength={255} placeholder="e.g. City, Subcity, Woreda" value={editForm.address} onChange={(e) => setEditForm({ ...editForm, address: e.target.value })} className={inputClass(false)} />
               </div>
               <div className="sm:col-span-2 flex justify-end gap-2 pt-2">
                 <button type="button" onClick={() => setEditing(null)} className="rounded-xl border border-white/15 px-4 py-2 text-zinc-200">Cancel</button>

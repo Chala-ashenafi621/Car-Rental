@@ -113,7 +113,9 @@ export default function StaffOverviewPage() {
                     {r.vehicleName} · <span className="text-[#A6A6A6]">{r.customerName}</span>
                   </p>
                   <p className="text-xs text-[#A6A6A6]">
-                    {formatDate(r.pickupDate)} → {formatDate(r.returnDate)} · {r.pickupLocation || 'Bole Airport'}
+                    {formatDate(r.pickupDate)} → {formatDate(r.returnDate)} ·{' '}
+                    {r.pickupLocation || 'Bole Airport'} →{' '}
+                    {r.dropOffLocation || r.pickupLocation || 'Bole Airport'}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">

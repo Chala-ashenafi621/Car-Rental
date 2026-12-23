@@ -79,14 +79,15 @@ export default function CustomerProfilePage() {
             />
           </FormField>
           <FormField label="Full Name" required error={errors.fullName?.message}>
-            <input type="text" className={inputClass(Boolean(errors.fullName))} {...register('fullName')} />
+            <input type="text" placeholder="e.g. Firstname Fathername" className={inputClass(Boolean(errors.fullName))} {...register('fullName')} />
           </FormField>
           <FormField label="Phone Number" required error={errors.phone?.message}>
-            <input type="tel" className={inputClass(Boolean(errors.phone))} {...register('phone')} />
+            <input type="tel" placeholder="e.g. +2519XXXXXXXX" className={inputClass(Boolean(errors.phone))} {...register('phone')} />
           </FormField>
           <FormField label="Driver License Number" required error={errors.driverLicenseNumber?.message}>
             <input
               type="text"
+              placeholder="e.g. ETH-XXXXXX"
               className={inputClass(Boolean(errors.driverLicenseNumber))}
               {...register('driverLicenseNumber')}
             />
@@ -95,12 +96,13 @@ export default function CustomerProfilePage() {
             <input
               type="date"
               min={todayIso()}
+              placeholder="Select expiry date"
               className={inputClass(Boolean(errors.licenseExpiryDate))}
               {...register('licenseExpiryDate')}
             />
           </FormField>
           <FormField label="Address" required error={errors.address?.message}>
-            <input type="text" className={inputClass(Boolean(errors.address))} {...register('address')} />
+            <input type="text" placeholder="e.g. City, Subcity, Woreda" className={inputClass(Boolean(errors.address))} {...register('address')} />
           </FormField>
         </div>
 

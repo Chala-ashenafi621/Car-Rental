@@ -9,6 +9,7 @@ import StatusBadge from '../../components/StatusBadge';
 import EmptyState from '../../components/EmptyState';
 import Modal from '../../components/Modal';
 import FormField, { inputClass } from '../../components/FormField';
+import { ETHIOPIAN_LOCATIONS } from '../../utils/formatters';
 
 const STATUS_FILTERS = ['ALL', 'PENDING', 'APPROVED', 'ACTIVE', 'COMPLETED', 'REJECTED', 'CANCELLED'];
 
@@ -19,6 +20,7 @@ const LABEL_MAP = {
 export default function AdminReservationsPage({ defaultStatus = 'ALL', title = 'Booking Management' }) {
   const [statusFilter, setStatusFilter] = useState(defaultStatus);
   const [query, setQuery] = useState('');
+  const [destinationFilter, setDestinationFilter] = useState('');
   const [reservations, setReservations] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -55,17 +57,26 @@ export default function AdminReservationsPage({ defaultStatus = 'ALL', title = '
   }, [statusFilter]);
 
   const filtered = useMemo(() => {
-    if (!query.trim()) return reservations;
     const q = query.trim().toLowerCase();
-    return reservations.filter(
-      (r) =>
+    return reservations.filter((r) => {
+      const pickupLocation = r.pickupLocation?.toLowerCase() || '';
+      const dropOffLocation = r.dropOffLocation?.toLowerCase() || '';
+      const matchesDestination =
+        !destinationFilter ||
+        r.pickupLocation === destinationFilter ||
+        r.dropOffLocation === destinationFilter;
+      const matchesQuery =
+        !q ||
         String(r.id).includes(q) ||
         r.customerName?.toLowerCase().includes(q) ||
         r.customerEmail?.toLowerCase().includes(q) ||
         r.vehicleName?.toLowerCase().includes(q) ||
-        r.licensePlate?.toLowerCase().includes(q)
-    );
-  }, [reservations, query]);
+        r.licensePlate?.toLowerCase().includes(q) ||
+        pickupLocation.includes(q) ||
+        dropOffLocation.includes(q);
+      return matchesDestination && matchesQuery;
+    });
+  }, [reservations, query, destinationFilter]);
 
   const selected = filtered.find((r) => r.id === selectedId) || filtered[0] || null;
 
@@ -119,15 +130,28 @@ export default function AdminReservationsPage({ defaultStatus = 'ALL', title = '
           </p>
         </div>
 
-        <div className="relative w-full sm:w-64">
-          <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search customer, car, #id…"
-            className="w-full rounded-xl border border-white/10 bg-[#1D2025] pl-9 pr-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
-          />
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+          <div className="relative w-full sm:w-64">
+            <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search customer, car, destination, #id…"
+              className="w-full rounded-xl border border-white/10 bg-[#1D2025] pl-9 pr-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
+            />
+          </div>
+          <select
+            aria-label="Filter bookings by destination"
+            value={destinationFilter}
+            onChange={(e) => setDestinationFilter(e.target.value)}
+            className={`${inputClass(false)} sm:w-56`}
+          >
+            <option value="">All destinations</option>
+            {ETHIOPIAN_LOCATIONS.map((location) => (
+              <option key={location} value={location}>{location}</option>
+            ))}
+          </select>
         </div>
       </div>
 
@@ -190,6 +214,10 @@ export default function AdminReservationsPage({ defaultStatus = 'ALL', title = '
                       <p className="font-display font-bold text-white">{r.vehicleName}</p>
                       <p className="text-xs text-zinc-400 mt-0.5">
                         {r.customerName} · {r.rentalDays} day(s)
+                      </p>
+                      <p className="text-xs text-zinc-500 mt-0.5">
+                        {r.pickupLocation || 'Main Terminal'} →{' '}
+                        {r.dropOffLocation || r.pickupLocation || 'Main Terminal'}
                       </p>
                     </div>
                     <p className="font-display text-lg font-extrabold text-[#00C853]">
