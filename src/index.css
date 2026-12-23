@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: Inter, Poppins, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #101114;
+    color: #ffffff;
+  }
+}
+
+/* Subtle Ethiopian geometric accent line */
+.meladrive-divider {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 200, 83, 0.55) 25%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(0, 200, 83, 0.55) 75%,
+    transparent 100%
+  );
+  height: 1px;
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #101114;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b2f38;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00c853;
+}
